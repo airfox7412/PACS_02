@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<efcore context-namespace="Api.Entities" namespace="Api.Entities" p1:name="Db" p1:Guid="76404edf-f927-4b68-9015-3c40d1ad87a3" xmlns:p1="http://devart.com/schemas/EntityDeveloper/1.0">
+  <class name="Account" entity-set="Accounts" table="account" schema="tsch" p1:Guid="a83661ab-009f-416a-82a4-823d87f9cf61">
+    <Documentation>
+      <Summary>使用者登入帳號</Summary>
+    </Documentation>
+    <id name="No" type="String" p1:ValidateMaxLength="30" p1:ValidateRequired="true" p1:Guid="b95ea20a-6f59-4e1f-8cb1-3e5401517d4a">
+      <Documentation>
+        <Summary>帳號(員工代碼)</Summary>
+      </Documentation>
+      <column name="`no`" not-null="True" length="30" sql-type="varchar" p1:unicode="True" />
+    </id>
+    <property name="Name" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="48c9f965-bf47-4d63-be07-ce22456ef3cf">
+      <Documentation>
+        <Summary>姓名</Summary>
+      </Documentation>
+      <column name="name" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Phone" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="d238f92f-d0d8-4caf-8cae-1358a355553f">
+      <Documentation>
+        <Summary>聯絡電話</Summary>
+      </Documentation>
+      <column name="phone" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Email" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="100" p1:ValidateRequired="false" p1:Guid="8becca02-c7b1-4a2d-9903-6716efddcf66">
+      <Documentation>
+        <Summary>電子郵件</Summary>
+      </Documentation>
+      <column name="email" default="NULL" not-null="False" length="100" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="HashPermit" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="64" p1:ValidateRequired="false" p1:Guid="d426baac-7dd5-4997-9812-af24b5d5767a">
+      <Documentation>
+        <Summary>使用者密碼</Summary>
+      </Documentation>
+      <column name="hash_permit" default="NULL" not-null="False" length="64" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Expiration" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="c74c387d-d2dc-4e41-8dec-ba106e7f0293">
+      <Documentation>
+        <Summary>帳號有效日期</Summary>
+      </Documentation>
+      <column name="expiration" default="NULL" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="Status" type="Int32" p1:ValidateRequired="true" p1:Guid="e99da49c-45c4-4d93-a672-f0d1e408decb">
+      <Documentation>
+        <Summary>帳號狀態</Summary>
+      </Documentation>
+      <column name="status" default="100" not-null="True" precision="5" scale="0" sql-type="smallint" p1:unicode="False" />
+    </property>
+    <property name="CreateTime" type="DateTime" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="7c91263e-b3e6-4cbd-bcc8-9a2b182494e5">
+      <Documentation>
+        <Summary>建立時間</Summary>
+      </Documentation>
+      <column name="create_time" default="current_timestamp()" not-null="True" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="LastLoginTime" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="d9f73981-291c-4753-ba43-bd0baafc9fc5">
+      <Documentation>
+        <Summary>最後登入時間</Summary>
+      </Documentation>
+      <column name="last_login_time" default="NULL" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="UpdateTime" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="fc7f7e67-ee90-4a06-a004-ca539ebaa4d5">
+      <Documentation>
+        <Summary>修改時間</Summary>
+      </Documentation>
+      <column name="update_time" default="NULL" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="IsSuper" type="Boolean" p1:ValidateRequired="true" p1:Guid="67774e82-6ee8-4b9b-85bc-0b28e9917c49">
+      <Documentation>
+        <Summary>是否為超級使用者</Summary>
+      </Documentation>
+      <column name="is_super" default="b'0'" not-null="True" precision="1" sql-type="bit" p1:unicode="False" />
+    </property>
+    <property name="IsDeleted" type="Boolean" p1:ValidateRequired="true" p1:Guid="b5e0e613-ca53-49cf-8578-0964e784fdac">
+      <Documentation>
+        <Summary>註記刪除</Summary>
+      </Documentation>
+      <column name="is_deleted" default="b'0'" not-null="True" precision="1" sql-type="bit" p1:unicode="False" />
+    </property>
+    <property name="PermitChangeTime" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="8730e157-422f-446d-afb3-54afe210ba8b">
+      <Documentation>
+        <Summary>密碼變更時間</Summary>
+      </Documentation>
+      <column name="permit_change_time" default="NULL" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="TryCount" type="Int32" p1:ValidateRequired="true" p1:Guid="577fb268-0f8a-4d37-b481-ba0ce9afe523">
+      <Documentation>
+        <Summary>密碼錯誤次數</Summary>
+      </Documentation>
+      <column name="try_count" default="0" not-null="True" precision="5" scale="0" sql-type="smallint" p1:unicode="False" />
+    </property>
+    <property name="Profile" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="20" p1:ValidateRequired="false" p1:Guid="467b0f23-b330-452f-9769-60c6c43d4182">
+      <Documentation>
+        <Summary>帳號配置文件</Summary>
+      </Documentation>
+      <column name="profile" default="NULL" not-null="False" length="20" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Identifier" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="438d46df-de4d-4ed8-92df-3f97ccc8b79d">
+      <Documentation>
+        <Summary>身分證號</Summary>
+      </Documentation>
+      <column name="Identifier" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="AuditEvent" entity-set="AuditEvents" table="audit_event" schema="tsch" p1:Guid="c8c50492-3d26-496b-9d83-244b8b62bf7e">
+    <Documentation>
+      <Summary>稽核事件</Summary>
+    </Documentation>
+    <id name="Id" type="Int32" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="4d715e2f-b683-4795-8590-fc0313ce8061">
+      <Documentation>
+        <Summary>代碼ID</Summary>
+      </Documentation>
+      <column name="Id" not-null="True" precision="11" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="CreateTime" type="DateTime" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="8b914ee3-723f-4f04-b434-a6335d952ea7">
+      <Documentation>
+        <Summary>建立時間</Summary>
+      </Documentation>
+      <column name="CreateTime" default="current_timestamp()" not-null="True" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="DataType" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="100" p1:ValidateRequired="false" p1:Guid="6a550290-7e9c-4514-9784-89b7b1b49d25">
+      <Documentation>
+        <Summary>資料類別</Summary>
+      </Documentation>
+      <column name="DataType" default="NULL" not-null="False" length="100" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="DataKey" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="50" p1:ValidateRequired="false" p1:Guid="bb800076-ca20-49fd-ad90-5e023cb74382">
+      <Documentation>
+        <Summary>資料 pKey</Summary>
+      </Documentation>
+      <column name="DataKey" default="NULL" not-null="False" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Data" type="Clob" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="4aac6876-449a-4c9b-88e3-797fec408c73">
+      <Documentation>
+        <Summary>資料內容</Summary>
+      </Documentation>
+      <column name="`Data`" default="NULL" not-null="False" sql-type="longtext" p1:unicode="True" />
+    </property>
+    <property name="AccountNo" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="a12afc58-17da-4d91-9693-e1d2fdd5740a">
+      <Documentation>
+        <Summary>使用者帳號</Summary>
+      </Documentation>
+      <column name="AccountNo" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="HostAddress" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="50" p1:ValidateRequired="false" p1:Guid="3d738545-66e9-4706-be47-65a24fac6162">
+      <Documentation>
+        <Summary>用戶端IP</Summary>
+      </Documentation>
+      <column name="HostAddress" default="NULL" not-null="False" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="ProcessStack" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="500" p1:ValidateRequired="false" p1:Guid="5bc4fdb4-8204-4cd1-be83-4b4e45de2677">
+      <Documentation>
+        <Summary>執行動作</Summary>
+      </Documentation>
+      <column name="ProcessStack" default="NULL" not-null="False" length="500" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Type" type="Int32" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="f7f929fe-fa7a-40df-80fd-edab394ebfb5">
+      <Documentation>
+        <Summary>記錄類型</Summary>
+      </Documentation>
+      <column name="Type" default="NULL" not-null="False" precision="11" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+  </class>
+  <class name="DicomPicture" entity-set="DicomPictures" table="dicom_picture" schema="tsch" p1:Guid="5c164996-3896-423e-8529-5e55babbbf38">
+    <Documentation>
+      <Summary>影像圖檔</Summary>
+    </Documentation>
+    <id name="Id" type="Int32" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="d0bbd83d-b522-4b8f-a844-5755111e48f9">
+      <column name="Id" not-null="True" precision="11" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="StudyId" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="094bc19c-05b5-485d-87ef-3e2631a23c2f">
+      <column name="StudyID" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Image" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="255" p1:ValidateRequired="false" p1:Guid="41c3d53f-6e37-4903-b65b-c31032ab4e8a">
+      <column name="image" default="NULL" not-null="False" length="255" sql-type="varchar" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="ExamData" entity-set="ExamDatas" table="exam_data" schema="tsch" p1:Guid="7d4f74b8-3cf3-44cc-ac3c-4c8780f5b91a">
+    <Documentation>
+      <Summary>病歷報告資料</Summary>
+    </Documentation>
+    <id name="ExamDataNo" type="Int64" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="5c5b238b-5464-4ae6-a97f-de3a7ffcb36c">
+      <column name="ExamDataNo" not-null="True" precision="14" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="StudyId" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="540596d2-4966-44c5-9148-de67c9fc3d4e">
+      <column name="StudyID" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="ExamDateTime" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="7f8eebd7-18e5-4ffc-9893-456bd322cc2e">
+      <column name="ExamDateTime" default="NULL" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="English" type="Clob" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="0760cb5f-4f16-47f8-9254-abe783dac906">
+      <Documentation>
+        <Summary>英文報告</Summary>
+      </Documentation>
+      <column name="english" default="NULL" not-null="False" sql-type="text" p1:unicode="True" />
+    </property>
+    <property name="Recommand" type="Clob" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="e5121ece-d713-4c7b-8b41-0cedfa4bc23c">
+      <Documentation>
+        <Summary>建議事項</Summary>
+      </Documentation>
+      <column name="recommand" default="NULL" not-null="False" sql-type="text" p1:unicode="True" />
+    </property>
+    <property name="Memo1" type="Clob" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="33c4f5d2-42b5-4dd8-8219-62bf4da707da">
+      <Documentation>
+        <Summary>中文報告</Summary>
+      </Documentation>
+      <column name="memo1" default="NULL" not-null="False" sql-type="text" p1:unicode="True" />
+    </property>
+    <property name="AdditionalPatientHistory" type="Clob" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="9f7e1343-5336-4e60-9fba-9c08ae2d72b1">
+      <Documentation>
+        <Summary>主述</Summary>
+      </Documentation>
+      <column name="AdditionalPatientHistory" default="NULL" not-null="False" sql-type="text" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="ImgPara" entity-set="ImgParas" table="img_para" schema="tsch" p1:Guid="04d7401b-bfb4-425c-b132-4cfb510cb463">
+    <id name="Pid" type="Byte" p1:ValidateRequired="true" p1:Guid="b3988863-a0b4-413e-99d5-c9d203d44bd0">
+      <column name="pid" not-null="True" precision="3" scale="0" sql-type="tinyint" unique="True" p1:unicode="False" />
+    </id>
+    <property name="ImgPosition" type="Int64" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="92371463-3882-41b1-9ee7-487e7f9f2012">
+      <column name="img_position" default="NULL" not-null="False" precision="10" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="ImgWidth" type="Int64" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="142ae3d9-1866-4469-a128-7db87feb2ef9">
+      <column name="img_width" default="NULL" not-null="False" precision="10" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="ImgHeight" type="Int64" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="113ca10b-1955-4f83-8f2e-ea100ac6d048">
+      <column name="img_height" default="NULL" not-null="False" precision="10" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="ImgRota" type="Int64" p1:nullable="True" p1:ValidateRequired="false" p1:Guid="83a91433-71af-45fd-b324-880823941d7f">
+      <column name="img_rota" default="0" not-null="False" precision="10" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="ImgCount" type="Int64" p1:nullable="True" p1:ValidateRequired="false" p1:Guid="20bcba19-ae89-4261-9bbb-dc149b663783">
+      <column name="img_count" default="4" not-null="False" precision="10" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+  </class>
+  <class name="ImportLog" entity-set="ImportLogs" table="import_log" schema="tsch" p1:Guid="1f3f8874-7d91-497d-9b7f-1003803dc884">
+    <id name="Iid" type="Int64" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="771fd325-26a5-41ab-a022-fdc36e64e5c2">
+      <column name="iid" not-null="True" precision="10" scale="0" sql-type="int" unique="True" p1:unicode="False" />
+    </id>
+    <property name="Sname" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="60" p1:ValidateRequired="false" p1:Guid="493f0fcf-e965-44b6-8c5e-fe8ae4163567">
+      <column name="sname" default="NULL" not-null="False" length="60" sql-type="varchar" p1:unicode="False" />
+    </property>
+    <property name="Fname" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="60" p1:ValidateRequired="false" p1:Guid="51826f88-c0bb-4d4b-aac5-5d870c7f3e7c">
+      <column name="fname" default="NULL" not-null="False" length="60" sql-type="varchar" p1:unicode="False" />
+    </property>
+    <property name="Idatetime" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="5e5fea63-63d6-4a03-aa8c-fe2ab60dd4ec">
+      <column name="idatetime" default="NULL" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="Odatetime" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="9e03c35c-6f38-4bfa-97fe-5de829082bf1">
+      <column name="odatetime" default="NULL" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="Status" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="1" p1:ValidateRequired="false" p1:Guid="457aafa7-b21a-46a8-a600-8145c57cc368">
+      <column name="status" default="NULL" not-null="False" length="1" sql-type="varchar" p1:unicode="False" />
+    </property>
+  </class>
+  <class name="PatientDetail" entity-set="PatientDetails" table="patient_detail" schema="tsch" p1:Guid="37ef6a1e-c8b7-4c87-973b-8fac0c45f700">
+    <Documentation>
+      <Summary>報告清單</Summary>
+    </Documentation>
+    <id name="DetailNo" type="Int64" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="474bab00-65a6-4ed6-bab7-fe98d3ecf6ff">
+      <column name="DetailNo" not-null="True" precision="14" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="StudyId" type="String" p1:ValidateMaxLength="30" p1:ValidateRequired="true" p1:Guid="70360366-f621-4b22-bbdf-61e425298a05">
+      <column name="StudyID" not-null="True" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="PatientId" type="String" p1:ValidateMaxLength="20" p1:ValidateRequired="true" p1:Guid="3cfeb42c-98db-4454-9ca1-212c3bee2d56">
+      <column name="PatientID" not-null="True" length="20" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="SeriesNumber" type="Int32" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="f0fb8900-f3fc-421e-aef6-8175c108e26e">
+      <column name="SeriesNumber" default="0" not-null="False" precision="11" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="StudyDate" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="1ceb0107-1818-4003-abfb-931b05054b6d">
+      <column name="StudyDate" default="NULL" not-null="False" sql-type="date" p1:unicode="False" />
+    </property>
+    <property name="ContentDate" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="7af054e3-638a-4eaa-a13f-c79df0f85f9c">
+      <column name="ContentDate" default="NULL" not-null="False" sql-type="date" p1:unicode="False" />
+    </property>
+    <property name="StudyTime" type="Time" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="3d32bb05-5a44-418c-9bf9-3914dd390acd">
+      <column name="StudyTime" default="NULL" not-null="False" sql-type="time" p1:unicode="False" />
+    </property>
+    <property name="ContentTime" type="Time" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="f1b448f6-32c8-4ff5-b699-cd97117f2e6b">
+      <column name="ContentTime" default="NULL" not-null="False" sql-type="time" p1:unicode="False" />
+    </property>
+    <property name="InstitutionName" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="9d82a8b4-2610-4ae2-9c3b-0b6e08204738">
+      <column name="InstitutionName" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="InstitutionAddress" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="50" p1:ValidateRequired="false" p1:Guid="b69a494a-7f25-431b-adf0-c4bf73efb763">
+      <column name="InstitutionAddress" default="NULL" not-null="False" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="InstitutionDepartmentName" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="20" p1:ValidateRequired="false" p1:Guid="9f09eda9-b921-4df4-b6aa-e4a4ae681786">
+      <column name="InstitutionDepartmentName" default="NULL" not-null="False" length="20" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Modality" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="10" p1:ValidateRequired="false" p1:Guid="0f593502-594b-4de2-930c-8b221018801c">
+      <column name="Modality" default="NULL" not-null="False" length="10" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="OperatorName" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="20" p1:ValidateRequired="false" p1:Guid="20a02774-4692-45a5-8afa-302dcbeb2d78">
+      <column name="OperatorName" default="NULL" not-null="False" length="20" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Manufacturer" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="50" p1:ValidateRequired="false" p1:Guid="5bb7717c-0a69-4b50-84c2-2369656b24a2">
+      <column name="Manufacturer" default="NULL" not-null="False" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="BodyPartExamined" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="50" p1:ValidateRequired="false" p1:Guid="fa2ad92d-4568-468b-a715-8dfd3557b4c2">
+      <column name="BodyPartExamined" default="NULL" not-null="False" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="ProtocolName" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="50" p1:ValidateRequired="false" p1:Guid="61fe2a26-4af5-4395-90bc-c98ee580372d">
+      <column name="ProtocolName" default="NULL" not-null="False" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="AccessionNumber" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="30" p1:ValidateRequired="false" p1:Guid="5be59a56-f1d1-48a6-9bd0-29d49c530353">
+      <column name="AccessionNumber" default="NULL" not-null="False" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="InstanceNumber" type="Int32" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="b8dedf43-1d99-4d56-981b-9646883ebd2f">
+      <column name="InstanceNumber" default="NULL" not-null="False" precision="11" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="Image" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="50" p1:ValidateRequired="false" p1:Guid="773b5d67-df83-445d-a08d-32ce9e3b5eac">
+      <column name="image" default="NULL" not-null="False" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Status" type="String" p1:ValidateMaxLength="1" p1:ValidateRequired="true" p1:Guid="fa3589e2-9d6f-491f-8d5f-b56d8e31f77c">
+      <column name="Status" default="'N'" not-null="True" length="1" sql-type="char" p1:fixed-length="True" p1:unicode="True" />
+    </property>
+    <property name="AdditionalPatientHistory" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="100" p1:ValidateRequired="false" p1:Guid="bc893bda-42be-46c1-9cde-9a3144ecf49f">
+      <column name="AdditionalPatientHistory" default="NULL" not-null="False" length="100" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="XAxis" type="Int32" p1:nullable="True" p1:ValidateRequired="false" p1:Guid="17dd6f28-d60c-4823-a8a4-d7551cb8c910">
+      <column name="x_axis" default="0" not-null="False" precision="4" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="YAxis" type="Int32" p1:nullable="True" p1:ValidateRequired="false" p1:Guid="acbff27f-2262-4c11-bc7d-98ab4e618977">
+      <column name="y_axis" default="0" not-null="False" precision="4" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+  </class>
+  <class name="PatientMain" entity-set="PatientMains" table="patient_main" schema="tsch" p1:Guid="bbb25897-b812-4ba6-8a24-ccf8d4183a55">
+    <Documentation>
+      <Summary>病患資料</Summary>
+    </Documentation>
+    <id name="PatientMainNo" type="Int32" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="7fac66b6-2f48-48e7-bf28-0745222657a8">
+      <column name="PatientMainNo" not-null="True" precision="9" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="PatientId" type="String" p1:ValidateMaxLength="20" p1:ValidateRequired="true" p1:Guid="04b7bb75-fc42-489c-9c8e-028a998c6f00">
+      <column name="PatientID" not-null="True" length="20" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="PatientName" type="String" p1:ValidateMaxLength="20" p1:ValidateRequired="true" p1:Guid="078c0538-1669-493b-8466-a32f80a229ef">
+      <column name="PatientName" not-null="True" length="20" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="PatientBirthDate" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="33210688-de30-41fb-afdd-4e5ccaba2a27">
+      <column name="PatientBirthDate" default="NULL" not-null="False" sql-type="date" p1:unicode="False" />
+    </property>
+    <property name="PatientSex" type="String" p1:ValidateMaxLength="10" p1:ValidateRequired="true" p1:Guid="4cdd76ba-1596-48fa-b545-d7c12681d02a">
+      <column name="PatientSex" not-null="True" length="10" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="OtherPatientId" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="10" p1:ValidateRequired="false" p1:Guid="f007bfa5-7248-4a1f-a329-7ffb980752cc">
+      <column name="OtherPatientID" default="NULL" not-null="False" length="10" sql-type="varchar" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="ReportCodeDesc" entity-set="ReportCodeDescs" table="report_code_desc" schema="tsch" p1:Guid="4b9a27c8-d2e3-4e8c-8e5e-e63eee71e2d6">
+    <id name="ReportCodeDescNo" type="Int32" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="fb5c6e69-302e-4344-b7e4-9b3ce1963d6e">
+      <column name="ReportCodeDescNo" not-null="True" precision="8" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="ReportCode" type="String" p1:ValidateMaxLength="64" p1:ValidateRequired="true" p1:Guid="2cee416a-6563-47e8-ad7b-27724247f168">
+      <column name="ReportCode" not-null="True" length="64" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="ReportDesc" type="Clob" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="86ed365e-c32e-4237-bb53-33e9258be1e2">
+      <column name="ReportDesc" default="NULL" not-null="False" sql-type="text" p1:unicode="True" />
+    </property>
+    <property name="UserID" type="String" p1:ValidateMaxLength="255" p1:ValidateRequired="true" p1:Guid="a6448f39-f68b-4d8a-8d51-8bf7be9f16c5">
+      <column name="UserID" not-null="True" length="255" sql-type="varchar" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="ReportSpecialWord" entity-set="ReportSpecialWords" table="report_special_word" schema="tsch" p1:Guid="f1db96c2-b9e8-42ba-a7b6-a291c5161a05">
+    <id name="ReportSpecialWordNo" type="Int32" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="4a36f86d-adb8-4515-8db9-727ea4a352d0">
+      <column name="ReportSpecialWordNo" not-null="True" precision="8" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="ReportSpecialCode" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="10" p1:ValidateRequired="false" p1:Guid="82734319-5289-4dd2-8c44-cc41712356b2">
+      <column name="ReportSpecialCode" default="NULL" not-null="False" length="10" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="ReportSpecialGrade" type="Int32" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="2caf536e-78c7-4802-ae50-dbd428603489">
+      <column name="ReportSpecialGrade" default="NULL" not-null="False" precision="1" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="ReportSpecialWord1" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="255" p1:ValidateRequired="false" p1:Guid="516153f6-4bfc-44fd-ab84-49fd51f2d3b6">
+      <column name="ReportSpecialWord" default="NULL" not-null="False" length="255" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="UserID" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="255" p1:ValidateRequired="false" p1:Guid="c9661708-29d6-4630-81ce-c5e5d80396bc">
+      <column name="UserID" default="NULL" not-null="False" length="255" sql-type="varchar" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="Systemcode" entity-set="Systemcodes" table="systemcode" schema="tsch" p1:Guid="ee094d5c-6129-4bb4-a20e-3eb98ddd4abe">
+    <Documentation>
+      <Summary>基本資料代碼表</Summary>
+    </Documentation>
+    <composite-id>
+      <key-property name="Category" type="Int32" p1:ValidateRequired="true" p1:Guid="5c8ff124-fd31-4f75-8ca7-4a9fdd53229d">
+        <Documentation>
+          <Summary>類型</Summary>
+        </Documentation>
+        <column name="Category" not-null="True" precision="11" scale="0" sql-type="int" p1:unicode="False" />
+      </key-property>
+      <key-property name="Code" type="String" primary-key-index="1" p1:ValidateMaxLength="20" p1:ValidateRequired="true" p1:Guid="95a4740f-ca39-4049-a1a0-4c3275d074f0">
+        <Documentation>
+          <Summary>代碼</Summary>
+        </Documentation>
+        <column name="Code" not-null="True" length="20" sql-type="varchar" p1:unicode="True" />
+      </key-property>
+    </composite-id>
+    <property name="Display" type="String" p1:ValidateMaxLength="100" p1:ValidateRequired="true" p1:Guid="233c40b7-a1f7-4e1d-959e-acd567dd8251">
+      <Documentation>
+        <Summary>顯示文字</Summary>
+      </Documentation>
+      <column name="Display" not-null="True" length="100" sql-type="varchar" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="UserProfile" entity-set="UserProfiles" table="user_profile" schema="tsch" p1:Guid="4612e09c-bd48-41c6-822e-02b37399c14b">
+    <id name="UserProfileNo" type="Int32" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="5a171f3e-8a0e-4869-8719-25585042b705">
+      <column name="UserProfileNo" not-null="True" precision="8" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="UserID" type="String" p1:ValidateMaxLength="10" p1:ValidateRequired="true" p1:Guid="b566808b-260e-47d7-b1e9-2827461f9dab">
+      <column name="UserID" default="''" not-null="True" length="10" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="PassWord" type="String" p1:ValidateMaxLength="32" p1:ValidateRequired="true" p1:Guid="1c6a1086-64e0-4f94-8afd-17bd96ab89f4">
+      <column name="`PassWord`" default="''" not-null="True" length="32" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="UserName" type="String" p1:ValidateMaxLength="30" p1:ValidateRequired="true" p1:Guid="299b92ad-9136-49d3-9a82-e5958781653d">
+      <column name="UserName" default="''" not-null="True" length="30" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Level" type="Int32" p1:ValidateRequired="true" p1:Guid="def977f5-0a2c-45fe-9996-5c87ec47f89b">
+      <column name="Level" default="0" not-null="True" precision="1" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="DepartNo" type="Int32" p1:ValidateRequired="true" p1:Guid="f60e2ac5-c237-44ff-b654-392d46c52c4f">
+      <column name="DepartNo" default="0" not-null="True" precision="4" scale="0" sql-type="int" p1:unicode="False" />
+    </property>
+    <property name="Status" type="String" p1:ValidateMaxLength="1" p1:ValidateRequired="true" p1:Guid="76242ad0-004f-4d0a-84ba-0bab6ef3d811">
+      <column name="Status" default="'N'" not-null="True" length="1" sql-type="char" p1:fixed-length="True" p1:unicode="True" />
+    </property>
+  </class>
+  <class name="Pwdchangelog" entity-set="Pwdchangelogs" table="pwdchangelog" schema="tsch" p1:Guid="703ceeb7-dfc1-41aa-9cfa-a61f3e3ef6cc">
+    <Documentation>
+      <Summary>密碼變更log</Summary>
+    </Documentation>
+    <id name="Id" type="Int32" value-generated="OnAdd" p1:ValidateRequired="true" p1:Guid="8a4346ad-9dec-465b-8591-bb62e996b64e">
+      <Documentation>
+        <Summary>序號</Summary>
+      </Documentation>
+      <column name="Id" not-null="True" precision="11" scale="0" sql-type="int" p1:unicode="False" />
+    </id>
+    <property name="Account" type="String" p1:ValidateMaxLength="50" p1:ValidateRequired="true" p1:Guid="b4d6e2e1-4fa4-41fe-a44f-712f39bfcf3f">
+      <Documentation>
+        <Summary>帳號</Summary>
+      </Documentation>
+      <column name="Account" not-null="True" length="50" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="Password" type="String" p1:ValidateMaxLength="64" p1:ValidateRequired="true" p1:Guid="5ef48970-a9e1-4da4-9908-6525fddcb320">
+      <Documentation>
+        <Summary>密碼</Summary>
+      </Documentation>
+      <column name="`Password`" not-null="True" length="64" sql-type="varchar" p1:unicode="True" />
+    </property>
+    <property name="CreateTime" type="DateTime" p1:nullable="True" value-generated="OnAdd" p1:ValidateRequired="false" p1:Guid="c46b155d-9448-4f8a-9eb1-b780633962f7">
+      <Documentation>
+        <Summary>建立時間</Summary>
+      </Documentation>
+      <column name="CreateTime" default="current_timestamp()" not-null="False" sql-type="datetime" p1:unicode="False" />
+    </property>
+    <property name="CreatePractitionerId" type="String" p1:nullable="True" value-generated="OnAdd" p1:ValidateMaxLength="64" p1:ValidateRequired="false" p1:Guid="c9160355-8c25-4b61-8cb3-e8183a1a7582">
+      <Documentation>
+        <Summary>建立人員ID</Summary>
+      </Documentation>
+      <column name="CreatePractitionerId" default="NULL" not-null="False" length="64" sql-type="varchar" p1:unicode="True" />
+    </property>
+  </class>
+</efcore>

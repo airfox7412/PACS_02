@@ -1,0 +1,16 @@
+﻿@page
+@model Api.Pages.LoginModel
+
+<h2>登入</h2>
+
+<form method="post">
+    <div>
+        <label asp-for="Input.Name">帳號</label>
+        <input asp-for="Input.Name" />
+    </div>
+    <div>
+        <label asp-for="Input.Permit">密碼</label>
+        <input asp-for="Input.Permit" type="password" />
+    </div>
+    <button type="submit">登入</button>
+</form>
