@@ -113,7 +113,7 @@ internal class Program
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
-                    Title = "ReportAPI系統平臺",
+                    Title = "秀傳ReportAPI系統平臺",
                     Version = "v1.0",
                     TermsOfService = null,
                     Contact = new OpenApiContact
@@ -342,11 +342,11 @@ internal class Program
         app.UseSwagger();
         app.UseSwaggerUI(c =>
         {
-            c.SwaggerEndpoint("v1/swagger.json", "ReportAPI平臺 API V2");
+            c.SwaggerEndpoint("v1/swagger.json", "秀傳ReportAPI平臺 API V2");
         });
         app.UseReDoc(options =>
         {
-            options.DocumentTitle = "ReportAPI平臺 API V2";
+            options.DocumentTitle = "秀傳ReportAPI平臺 API V2";
             options.SpecUrl = "/swagger/v1/swagger.json";
         });
 

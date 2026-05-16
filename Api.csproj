@@ -144,9 +144,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="Database.Core">
-      <HintPath>..\RequiredBins\Database.Core.dll</HintPath>
-    </Reference>
     <Reference Include="Syncfusion.Compression.Portable">
       <HintPath>..\RequiredBins\Syncfusion.Compression.Portable.dll</HintPath>
     </Reference>
@@ -198,6 +195,10 @@
   <ItemGroup>
     <None Include="Models\ReportSpecialWordModel.cs" />
     <None Include="Models\UserProfileModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Database.core\Database.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
